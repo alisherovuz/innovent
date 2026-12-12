@@ -6,7 +6,7 @@ X = {
         'slides': 'Loyihalardan suratlar', 'step': 'bosqich', 'kpi': 'Asosiy natija', 'more_projects': 'Boshqa loyihalar', 'start': 'Boshlash'},
  'home': {
   'h1': "Muammo sizdan.<br><span class=\"c\">Jamoa, laboratoriya va pilot — bizdan.</span>",
-  'lede': "Davlat organlari, OTMlar va kompaniyalar uchun hakaton, kraudsorsing tanlovi, inkubatsiya va akseleratsiya dasturlarini o'tkazamiz. Masala qo'yishdan yakuniy hisobotgacha bitta jamoa javob beradi.",
+  'lede': "Davlat organlari, OTMlar va kompaniyalar uchun hakaton, tanlov, inkubatsiya va akseleratsiya dasturlari.",
   'slides': [("“Ta'lim xakatoni – 2026”", 'IIV Akademiyasi buyurtmasi · 55 jamoa'), ("Ginnes rekordi “Muhandislik missiyasi”", '1 946 robot bir vaqtda yig\'ildi'), ("“Kelajak muhandislari” xalqaro festivali", "15,5 ming yosh · 31 shartnoma"), ('INNO texnoparki ishlab chiqarish zonasi', '1 383 m² · 26 ta stanok'), ('InnoLab biotexnologiya akseleratsiyasi', '356 ariza · 22 MVP')],
   'aud_k': 'Kimlar uchun', 'aud_h': "Uch turdagi buyurtmachi — uch xil yo'l",
   'aud_side': "Har biri uchun alohida sahifa: qanday ishlaymiz, sizdan nima kerak va natijada nima olasiz.",
@@ -42,7 +42,7 @@ X = {
         'slides': 'Фотографии проектов', 'step': 'этап', 'kpi': 'Главный результат', 'more_projects': 'Другие проекты', 'start': 'Начать'},
  'home': {
   'h1': 'Задача — ваша.<br><span class="c">Команды, лаборатории и пилот — наши.</span>',
-  'lede': 'Проводим хакатоны, краудсорсинговые конкурсы, инкубацию и акселерацию для государственных органов, вузов и компаний. От постановки задачи до итогового отчёта отвечает одна команда.',
+  'lede': 'Хакатоны, конкурсы, инкубация и акселерация для госорганов, вузов и компаний.',
   'slides': [('«Taʼlim xakatoni – 2026»', 'Заказчик — Академия МВД · 55 команд'), ('Рекорд Гиннесса «Muhandislik missiyasi»', '1 946 роботов собраны одновременно'), ('Международный фестиваль «Kelajak muhandislari»', '15,5 тыс. участников · 31 договор'), ('Производственная зона технопарка INNO', '1 383 м² · 26 станков'), ('Биотехнологическая акселерация InnoLab', '356 заявок · 22 MVP')],
   'aud_k': 'Для кого', 'aud_h': 'Три типа заказчиков — три разных пути',
   'aud_side': 'Для каждого — отдельная страница: как мы работаем, что потребуется от вас и что вы получите.',
@@ -78,7 +78,7 @@ X = {
         'slides': 'Photographs from our projects', 'step': 'stage', 'kpi': 'Key result', 'more_projects': 'Other projects', 'start': 'Start'},
  'home': {
   'h1': 'You bring the problem.<br><span class="c">We bring the teams, the labs and the pilot.</span>',
-  'lede': 'We run hackathons, crowdsourcing competitions, incubation and acceleration programmes for government bodies, universities and companies. One team is responsible from defining the problem to the final report.',
+  'lede': 'Hackathons, competitions, incubation and acceleration for government bodies, universities and companies.',
   'slides': [('Education Hackathon 2026', 'For the MIA Academy · 55 teams'), ('Guinness World Record “Engineering Mission”', '1,946 robots assembled at once'), ('Future Engineers international festival', '15,500 participants · 31 contracts'), ('INNO Technopark manufacturing zone', '1,383 m² · 26 machines'), ('InnoLab biotechnology accelerator', '356 applications · 22 MVPs')],
   'aud_k': 'Who we work with', 'aud_h': 'Three kinds of client, three routes',
   'aud_side': 'Each has its own page: how we work, what we need from you and what you get.',

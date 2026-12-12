@@ -50,7 +50,7 @@ button{font:inherit;color:inherit}
 
 /* ---------- Type ---------- */
 h1,h2,h3,.display{font-weight:700;letter-spacing:-.035em;line-height:1.02}
-.d-xl{font-size:clamp(2.5rem,1rem + 4vw,5rem);line-height:.98;letter-spacing:-.045em}
+.d-xl{font-size:clamp(2.4rem,1rem + 3.6vw,4.6rem);line-height:.98;letter-spacing:-.045em}
 .d-lg{font-size:clamp(2.2rem,1.1rem + 3.6vw,4.4rem)}
 .d-md{font-size:clamp(1.8rem,1.1rem + 2.2vw,3.1rem)}
 .d-sm{font-size:clamp(1.35rem,1rem + 1vw,1.9rem);letter-spacing:-.025em;line-height:1.12}
@@ -178,12 +178,12 @@ p{max-width:66ch}
 .dark .sec-head .side{color:var(--on-dark-2)}
 
 /* ---------- Hero (home) ---------- */
-.hero{position:relative;background:var(--navy);color:#fff;overflow:hidden;padding:116px 0 0;min-height:100svh;display:flex;flex-direction:column}
+.hero{position:relative;background:var(--navy);color:#fff;overflow:hidden;padding:116px 0 64px;min-height:100svh;display:flex;flex-direction:column}
 .hero>.wrap{position:relative;z-index:2;width:100%;flex:1;display:flex}
 .hero-grid{display:grid;grid-template-columns:1.08fr 1fr;gap:clamp(24px,4vw,64px);align-items:center;width:100%}
 .hero h1{margin:24px 0 26px}
 .hero h1 .c{color:var(--cyan)}
-.hero .lede{color:var(--on-dark-2)}
+.hero .lede{color:var(--on-dark-2);max-width:40ch}
 .hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
 .hero .affil{display:flex;align-items:center;gap:12px;font-size:.86rem;color:var(--on-dark-2);max-width:48ch}
 .hero .affil img{width:28px;height:28px;flex:none}
@@ -321,6 +321,7 @@ figcaption{font-size:.82rem;color:var(--muted);margin-top:10px}
 .pcard .ov{position:absolute;left:24px;right:24px;bottom:24px;z-index:2;color:#fff}
 .pcard .ov .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .pcard .ov .chip{height:28px;font-size:.76rem;background:rgba(255,255,255,.16);color:#fff;backdrop-filter:blur(6px)}
+.pcard .ov small{display:block;font-size:.84rem;color:var(--cyan);font-weight:500;margin-bottom:8px}
 .pcard .ov h3{font-size:clamp(1.25rem,1rem + .7vw,1.65rem);font-weight:700;letter-spacing:-.03em;line-height:1.12}
 .pcard .ov p{margin-top:10px;font-size:.9rem;color:#d3d9f3}
 .pcard .kpi{position:absolute;top:20px;left:20px;z-index:2;background:#fff;color:var(--navy);border-radius:16px;padding:12px 16px;transition:transform .4s var(--ease)}
@@ -568,8 +569,10 @@ fieldset.field{border:0;min-width:0}
 .site-footer a{color:#fff;text-decoration:none;transition:color .2s}
 .site-footer a:hover{color:var(--cyan)}
 .f-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.1fr;gap:var(--gap);padding-bottom:48px}
-.f-grid .lead p{font-size:clamp(1.6rem,1.1rem + 1.3vw,2.5rem);font-weight:700;letter-spacing:-.04em;line-height:1.06;color:#fff;max-width:13ch}
-.f-grid .lead .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.f-grid .lead img{height:30px;width:auto;margin-bottom:18px}
+.f-grid .lead p{color:var(--on-dark-2);font-size:.95rem;max-width:30ch}
+.f-grid .lead .dl{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:.9rem}
+.f-grid .lead .dl svg{width:16px;height:16px}
 .f-grid h4{font-size:.8rem;color:var(--on-dark-2);font-weight:500;margin-bottom:14px}
 .f-grid ul{list-style:none;display:grid;gap:10px;font-size:.95rem}
 .f-grid dl dt{font-size:.78rem;color:var(--on-dark-2)}

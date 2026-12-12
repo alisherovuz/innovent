@@ -169,12 +169,12 @@ def footer(lang):
     links = ''.join(f'<li><a href="{url(lang, k)}">{t}</a></li>' for k, t in nav)
     return f'''<footer class="site-footer"><div class="wrap">
 <div class="f-grid">
-<div class="lead"><p>{U['f_lead']}</p><div class="btns"><a class="btn btn-cyan" href="{url(lang, 'contact')}">{U['cta']} {ICON['arrow']}</a><a class="btn btn-ghost" href="/assets/Innovent-profil-2026.pdf" download>{ICON['dl']} {U['profile']} <small>PDF, 5 MB</small></a></div></div>
+<div class="lead"><img src="/assets/brand/innovent_white.png" width="600" height="124" alt="Innovent"><p>{U['affil_short']}</p><a class="dl" href="/assets/Innovent-profil-2026.pdf" download>{ICON['dl']} {U['profile']} · PDF, 5 MB</a></div>
 <div><h4>{U['nav_label']}</h4><ul>{links}</ul></div>
 <div><h4>{U['nav_contact']}</h4><dl><dt>{U['phone']}</dt><dd><a href="tel:+998555150955">+998 55 515 09 55</a></dd><dt>{U['email']}</dt><dd><a href="mailto:info@innotechnopark.com">info@innotechnopark.com</a></dd><dt>Telegram</dt><dd><a href="https://t.me/innotechnopark" rel="noopener">t.me/innotechnopark</a></dd></dl></div>
-<div><h4>{U['address']}</h4><dl><dd>{K['address']}</dd><dt>{U['hours']}</dt><dd>{K['hours']}</dd><dt>{U['letters']}</dt><dd>{K['letters']}</dd></dl></div>
+<div><h4>{U['address']}</h4><dl><dd>{K['address']}</dd><dt>{U['hours']}</dt><dd>{K['hours']}</dd></dl></div>
 </div>
-<div class="f-legal"><div><img src="/assets/brand/innovent_white.png" width="600" height="124" alt="Innovent"><p>{U['f_legal']}</p><p style="margin-top:6px">© 2026 Innovent · {U['updated']}: {UPDATED}</p></div>
+<div class="f-legal"><div><p>© 2026 Innovent · {U['updated']}: {UPDATED}</p></div>
 <ul><li><a href="{url(lang, 'privacy')}">{U['privacy']}</a></li><li><a href="https://innotechnopark.com/" rel="noopener">innotechnopark.com</a></li><li><a href="https://yito.uz/" rel="noopener">yito.uz</a></li><li><a href="https://lex.uz/" rel="noopener">lex.uz</a></li></ul></div>
 </div></footer>
 <script src="/assets/site.js?v=3" defer></script>
@@ -198,13 +198,13 @@ PAGES = []
 
 # ---------- shared blocks ----------
 def sec_head(k, h, side=None, extra='', cls='d-md'):
-    return f'<div class="sec-head"><div class="t rv"><span class="kicker">{k}</span><h2 class="{cls}">{h}</h2></div>{f"<p class=side>{side}</p>" if side else ""}{extra}</div>'
+    return f'<div class="sec-head"><h2 class="{cls} rv">{h}</h2>{extra}</div>'
 
 def pcard(lang, slug, sizes='(max-width:760px) 90vw, 34vw', vt=True, cls=''):
     c = C[lang]['cases'][slug]; k = C[lang]['x']['kpis'][slug][0]
     return (f'<a class="pcard {cls}" href="{url(lang, "cases", slug)}" data-tags="{CASE_TAGS[slug]}"><div class="ph">{img(c["cover"], c["cover_alt"], sizes, vt=("case-" + slug) if vt else None)}'
-            f'<div class="kpi"><b class="num">{k[0]}</b><small>{k[1]}</small></div><span class="go"><span class="arrow-c">{ICON["ne"]}</span></span>'
-            f'<div class="ov"><div class="chips"><span class="chip">{c["when"]}</span><span class="chip">{c["client_short"]}</span></div><h3>{c["title"]}</h3></div></div></a>')
+            f'<span class="go"><span class="arrow-c">{ICON["ne"]}</span></span>'
+            f'<div class="ov"><small>{c["when"]}</small><h3>{c["title"]}</h3></div></div></a>')
 
 def carousel(lang, slugs, dark=False):
     XU = C[lang]['x']['ui']
@@ -216,7 +216,7 @@ def cta(lang, title=None, sub=None, im='hall-talk'):
     L = C[lang]; U = L['ui']; XH = L['x']['home']
     return f'''<section class="section tight"><div class="wrap"><div class="cta rv"><div class="ph parallax">{img(im, "", "100vw")}</div>
 <h2 class="d-md">{title or XH['cta_h']}</h2>
-<div class="act"><a class="btn btn-cyan" href="{url(lang, 'contact')}">{U['cta']} {ICON['arrow']}</a><a class="btn btn-ghost" href="/assets/Innovent-profil-2026.pdf" download>{ICON['dl']} {U['profile']} <small>PDF, 5 MB</small></a><p>{sub or XH['cta_p']}</p></div></div></div></section>'''
+<div class="act"><a class="btn btn-cyan" href="{url(lang, 'contact')}">{U['cta']} {ICON['arrow']}</a></div></div></div></section>'''
 
 def gallery(items):
     n = len(items)
@@ -247,12 +247,12 @@ def page_home(lang):
     aud = ''
     for i, (k, im) in enumerate(AUD):
         d, tags = XH['aud'][i]
-        aud += (f'<a href="{url(lang, k)}" class="rv d{i}"><div class="ph">{img(im, "", "(max-width:960px) 100vw, 40vw")}</div><span class="n">0{i + 1}</span><span class="go"><span class="arrow-c">{ICON["ne"]}</span></span>'
-                f'<div class="body"><div class="tags">{"".join(f"<span>{t}</span>" for t in tags)}</div><h3>{L[k]["title"]}</h3><p>{d}</p></div></a>')
+        aud += (f'<a href="{url(lang, k)}" class="rv d{i}"><div class="ph">{img(im, "", "(max-width:960px) 100vw, 40vw")}</div><span class="go"><span class="arrow-c">{ICON["ne"]}</span></span>'
+                f'<div class="body"><h3>{L[k]["title"]}</h3><p>{d}</p></div></a>')
     nums = ''.join(f'<div class="rv d{i}"><b class="num">{a}<span>{p}</span></b><small>{b}</small></div>' for i, (a, p, b) in enumerate(XH['nums']))
     svc_items = ''
     for i, (sid, name, dur, gets) in enumerate(L['svc_rows']):
-        svc_items += (f'<li data-gets="{e(gets)}"><a href="{url(lang, "services")}#{sid}"><span class="n">0{i + 1}</span><span><strong>{name}</strong><em>{XU["explore"]} · {gets}</em></span><span class="chip">{dur}</span>'
+        svc_items += (f'<li data-gets="{e(gets)}"><a href="{url(lang, "services")}#{sid}"><span class="n">0{i + 1}</span><span><strong>{name}</strong><em>{gets}</em></span><span class="chip">{dur}</span>'
                       f'<span class="mimg">{img(SVC_IMG[i], "", "100vw")}</span></a></li>')
     svc_imgs = ''.join(img(SVC_IMG[i], L['svc_rows'][i][1], '(max-width:900px) 0px, 45vw', cls=('on' if i == 0 else '')) for i in range(len(SVC_IMG)))
     steps = ''.join(f'<li class="rv d{min(i, 3)}"><div class="dot">{i + 1}</div><h3>{h}</h3><span class="chip">{d}</span><p>{p}</p></li>' for i, (h, d, p) in enumerate(L['gov']['steps']))
@@ -260,37 +260,27 @@ def page_home(lang):
     pf = ''.join(f'<div><b class="num">{a}</b><small>{b}</small></div>' for a, b in XH['park_facts'])
     names = ''.join(f'<div class="rv"><strong>{a}</strong><span>{b}</span></div>' for a, b in L['about']['names'])
     body = f'''<main id="main">
-<section class="hero">{MARK}<div class="wrap"><div class="hero-grid">
-<div><p class="affil fade-in"><img src="/assets/brand/mark_white.png" alt="">{U['affil_short']}</p>
-<h1 class="d-xl">{rise(XH['h1'])}</h1><p class="lede fade-in">{XH['lede']}</p>
+<section class="hero"><div class="wrap"><div class="hero-grid">
+<div><h1 class="d-xl">{rise(XH['h1'])}</h1><p class="lede fade-in">{XH['lede']}</p>
 <div class="ctas fade-in"><a class="btn btn-cyan" href="{url(lang, 'contact')}">{U['cta']} {ICON['arrow']}</a><a class="btn btn-ghost" href="{url(lang, 'services')}">{L['home']['cta2']}</a></div></div>
 <div class="stage" role="region" aria-label="{e(XU['slides'])}"><div class="bars">{bars}</div>{slides}<div class="capset">{caps}</div></div>
-</div></div>
-<div class="hero-foot"><div class="wrap">{foot}</div></div></section>
+</div></div></section>
 
 <section class="section"><div class="wrap">{sec_head(XH['aud_k'], XH['aud_h'], XH['aud_side'])}<div class="aud">{aud}</div></div></section>
-
-<section class="section dark"><div class="wrap">
-<div class="numbers-grid"><div>{sec_head(XH['num_k'], XH['num_h'], cls='d-md')}</div><div class="ph reveal">{img('big-night2', XH['slides'][1][0], '(max-width:900px) 100vw, 50vw')}</div></div>
-<div class="nums" style="margin-top:56px">{nums}</div><p class="src">{XH['num_src']}</p></div></section>
 
 <section class="section"><div class="wrap">{sec_head(XH['svc_k'], XH['svc_h'], XH['svc_side'])}
 <div class="svc-pick"><ul class="svc-list">{svc_items}</ul>
 <div class="svc-preview"><div class="ph">{svc_imgs}<div class="note"><small>{XU['gets']}</small><strong>{L['svc_rows'][0][3]}</strong></div></div></div></div>
-<p style="margin-top:32px"><a class="btn btn-line" href="{url(lang, 'services')}">{L['home']['svc_link']} {ICON['arrow']}</a></p></div></section>
-
-<section class="section dark"><div class="wrap">{sec_head(XH['proc_k'], XH['proc_h'], XH['proc_side'])}
-<ol class="track"><span class="fill" aria-hidden="true"></span>{steps}</ol></div></section>
+</div></section>
 
 <section class="section mist carousel"><div class="wrap">{sec_head(XH['proj_k'], XH['proj_h'], None, cnav)}</div>
 <div class="car-track">{cards}</div>
-<div class="wrap" style="margin-top:28px"><a class="btn btn-line" href="{url(lang, 'cases')}">{L['home']['cases_all']} {ICON['arrow']}</a></div></section>
+</section>
 
 <section class="section"><div class="wrap"><div class="park rv"><div class="ph parallax">{img('pr-4', '', '100vw')}</div>
-<div class="in"><span class="kicker" style="color:var(--cyan)">{XH['park_k']}</span><h2 class="d-md">{XH['park_h']}</h2><p>{XH['park_p']}</p><div class="facts">{pf}</div>
+<div class="in"><h2 class="d-md">{XH['park_h']}</h2><div class="facts">{pf}</div>
 <div><a class="btn btn-cyan" href="{url(lang, 'park')}">{L['home']['park_link']} {ICON['arrow']}</a></div></div></div></div></section>
 
-<section class="section tight"><div class="wrap">{sec_head(XH['part_k'], XH['part_h'], None)}<div class="names">{names}</div></div></section>
 {cta(lang)}
 </main>'''
     return head(lang, U['site'], L['home']['desc'], '/') + header(lang, 'home', '/') + body + footer(lang)
@@ -303,14 +293,13 @@ def page_audience(lang, key):
     needs = ''.join(f'<div class="rv"><b>{i + 1}</b><div><strong>{a}</strong><span>{b}</span></div></div>' for i, (a, b) in enumerate(A['needs']))
     cards, cnav = carousel(lang, A['related'])
     extra = f'<div class="callout rv"><small>{A["extra_h"]}</small>{A["extra"]}</div>' if A.get('extra') else ''
-    ctas = f'<a class="btn btn-cyan" href="{url(lang, "contact")}?type={key}">{A["cta"]} {ICON["arrow"]}</a><a class="btn btn-ghost" href="/assets/Innovent-profil-2026.pdf" download>{ICON["dl"]} {U["profile"]}</a>'
+    ctas = f'<a class="btn btn-cyan" href="{url(lang, "contact")}?type={key}">{A["cta"]} {ICON["arrow"]}</a>'
     body = f'''<main id="main">
 {phero(lang, key, [(A['crumb'], None)], A['h1'], A['lede'], ctas, PAGE_IMG[key])}
 <section class="section"><div class="wrap split">
-<div><span class="kicker">{A['crumb']}</span><h2 class="d-md" style="margin:16px 0 40px">{A['steps_h']}</h2><ol class="steps">{steps}</ol><p class="muted" style="margin-left:72px">{A['steps_note']}</p></div>
-<div class="sticky"><div class="ph reveal">{img(STICKY_IMG[key], '', '(max-width:900px) 100vw, 45vw')}</div>{extra}</div>
+<div><h2 class="d-md" style="margin:0 0 40px">{A['steps_h']}</h2><ol class="steps">{steps}</ol></div>
+<div class="sticky"><div class="ph reveal">{img(STICKY_IMG[key], '', '(max-width:900px) 100vw, 45vw')}</div></div>
 </div></section>
-<section class="section mist"><div class="wrap">{sec_head(A['crumb'], A['pack_h'], A['pack_p'])}<div class="card-grid">{pack}</div></div></section>
 <section class="section"><div class="wrap">{sec_head(XU['results'], A['gets_h'])}<div class="gets">{gets}</div></div></section>
 <section class="section mist"><div class="wrap split"><div>{sec_head(A['crumb'], A['needs_h'], None)}<p class="lede">{A['money']}</p></div><div class="needs">{needs}</div></div></section>
 <section class="section carousel"><div class="wrap">{sec_head(U['nav_cases'], A['rel_h'], None, cnav)}</div><div class="car-track">{cards}</div></section>
@@ -327,7 +316,7 @@ def page_services(lang):
         facts = ''.join(f'<span class="chip">{a}: {b}</span>' for a, b in s['facts'][:2])
         res = s['facts'][-1][1]
         rows += f'''<article class="svc-row" id="{s['id']}"><div class="ph reveal">{img(SVC_IMG[i], s['name'], '(max-width:900px) 100vw, 50vw')}</div>
-<div class="rv"><span class="n">0{i + 1} · {s['dur']}</span><h2 class="d-md">{s['name']}</h2><p class="lede" style="margin-top:16px">{s['p']}</p><div class="chips">{facts}</div>
+<div class="rv"><span class="n">0{i + 1} · {s['dur']}</span><h2 class="d-md">{s['name']}</h2><p class="lede" style="margin-top:16px">{s['p']}</p>
 <div class="gets-line"><small>{XU['gets']}</small><strong>{res}</strong></div>
 <div class="lists"><div><h3>{S['we_h']}</h3><ul>{we}</ul></div><div><h3>{S['you_h']}</h3><ul>{you}</ul></div></div></div></article>'''
     body = f'''<main id="main">
@@ -351,7 +340,6 @@ def page_cases(lang):
 {phero(lang, 'cases', [(U['nav_cases'], None)], P['h1'], P['lede'], '', PAGE_IMG['cases'])}
 <section class="section"><div class="wrap"><div class="filters" role="group" aria-label="{e(U['nav_cases'])}">{filters}</div><div class="pgrid">{grid}</div></div></section>
 <section class="section dark"><div class="wrap">{sec_head(X['ui']['more_projects'], P['led_h'], P['led_p'])}<div class="big-list">{big}</div><p class="src">{P['led_src']}</p></div></section>
-{cta(lang, P['band'], None, 'big-robotics')}
 </main>'''
     return head(lang, P['title'], P['desc'], path) + header(lang, 'cases', path) + body + footer(lang)
 
@@ -373,7 +361,6 @@ def page_case(lang, slug):
 <section class="section tight"><div class="wrap">{sec_head(XU['gallery'], c['crumb'], None, cls='d-sm')}{gallery(gal)}</div></section>
 </article>
 <section class="section tight"><div class="wrap"><a class="next" href="{url(lang, 'cases', nxt)}"><div class="ph">{img(n['cover'], '', '100vw')}</div><div><small>{U['next_case']} · {n['when']}</small><strong>{n['title']}</strong></div><span class="arrow-c">{ICON['ne']}</span></a></div></section>
-{cta(lang, U['case_band'], None, 'computer-room')}
 {lightbox(lang)}
 </main>'''
     return head(lang, c['crumb'], c['summary'], path) + header(lang, 'case', path) + body + footer(lang)
@@ -388,12 +375,11 @@ def page_park(lang):
     tbl = ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in P['facts'])
     body = f'''<main id="main">
 {phero(lang, 'park', [(U['nav_park'], None)], P['h1'], P['lede'], f'<a class="btn btn-cyan" href="{url(lang, "contact")}">{U["cta"]} {ICON["arrow"]}</a>', PAGE_IMG['park'])}
-<section class="section dark"><div class="wrap">{sec_head(XH['park_k'], XH['park_h'], None)}<div class="nums">{facts}</div><dl class="facts-row" style="margin-top:40px">{tbl}</dl></div></section>
+<section class="section dark"><div class="wrap">{sec_head(XH['park_k'], XH['park_h'], None)}<div class="nums">{facts}</div></div></section>
 <div class="wrap">{rows}</div>
 <section class="section"><div class="wrap">{sec_head(X['ui']['gallery'], P['sp_h'], P['sp_p'])}{gal}</div></section>
 <section class="section mist"><div class="wrap split"><div class="rv"><span class="kicker">PQ-307</span><h2 class="d-md" style="margin:16px 0 20px">{P['res_h']}</h2><div class="prose lede">{P['res']}</div></div>
 <div class="rv"><span class="kicker">{U['address']}</span><h2 class="d-md" style="margin:16px 0 20px">{P['visit_h']}</h2><div class="prose lede">{P['visit']}</div></div></div></section>
-{cta(lang, P['band'], None, 'lab-1')}
 {lightbox(lang)}
 </main>'''
     return head(lang, P['title'], P['desc'], path) + header(lang, 'park', path) + body + footer(lang)
@@ -413,7 +399,6 @@ def page_about(lang):
 <section class="section mist"><div class="wrap">{sec_head(A['names_h'], A['names_h'], None)}<div class="names">{names}</div></div></section>
 <section class="section"><div class="wrap split"><div>{sec_head(A['nums_h'], A['nums_h'], None, cls='d-sm')}<div class="ph reveal" style="aspect-ratio:4/3;border-radius:var(--r-xl)">{img('big-guinness', '', '(max-width:900px) 100vw, 45vw')}</div></div>
 <div><table class="ledger"><thead><tr><th>{A['nums_th'][0]}</th><th class="n">{A['nums_th'][1]}</th></tr></thead><tbody>{nums}</tbody></table><p class="muted" style="margin-top:16px;font-size:.82rem">{A['nums_src']}</p></div></div></section>
-{cta(lang, A['band'], None, 'sign')}
 </main>'''
     return head(lang, A['title'], A['desc'], path) + header(lang, 'about', path) + body + footer(lang)
 
