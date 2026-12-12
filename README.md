@@ -1,4 +1,4 @@
-# innovent.space
+# innovent.uz
 
 Static site for Innovent (INNO Technopark). No framework, no build step on the server.
 
