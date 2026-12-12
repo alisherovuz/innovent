@@ -415,8 +415,8 @@ def page_contact(lang):
 <section class="section"><div class="wrap contact-wrap">
 <aside class="contact-side rv" id="xat"><div class="ph">{img('sign', '', '(max-width:900px) 100vw, 40vw')}</div><h2 class="d-sm">{K['det_h']}</h2><dl>{det}</dl></aside>
 <div class="form-card rv"><h2 class="d-sm">{K['form_h']}</h2>
-<form id="request" name="murojaat" method="POST" action="{path}" data-livops-form="murojaat" netlify novalidate>
-<input type="hidden" name="form-name" value="murojaat"><input type="hidden" name="til" value="{lang}">
+<form id="request" name="murojaat" method="POST" data-livops-form data-livops-honeypot="website" novalidate>
+<input type="hidden" name="til" value="{lang}">
 <p class="hp"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></p>
 <fieldset class="field"><legend>{K['f_type']}</legend><div class="radios">{types}</div></fieldset>
 <div class="row2"><div class="field"><label for="f-name">{K['f_name']}</label><input id="f-name" name="ism" required autocomplete="name"><span class="err">{K['f_req']}</span></div>

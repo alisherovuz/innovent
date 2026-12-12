@@ -230,7 +230,7 @@
       if (!window.fetch) return;
       e.preventDefault();
       var btn = $('button[type=submit]', form); btn.disabled = true;
-      fetch(form.action || location.pathname, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+      fetch(location.pathname, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
         .then(function (r) { if (!r.ok) throw new Error(r.status); status.className = 'form-status ok'; status.textContent = status.dataset.ok; form.reset(); })
         .catch(function () { status.className = 'form-status bad'; status.textContent = status.dataset.bad; })
         .finally(function () { btn.disabled = false; status.focus(); });
