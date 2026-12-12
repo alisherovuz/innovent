@@ -30,7 +30,8 @@ L = {
  ('akseleratsiya', 'Akseleratsiya va pilot', '3–6 oy', 'Tashkilotingizda sinovdan o\'tgan yechim'),
 ],
 'home': {
- 'desc': "Innovent davlat organlari, oliy ta'lim muassasalari va kompaniyalar uchun hakaton, kraudsorsing tanlovi, inkubatsiya va akseleratsiya dasturlarini o'tkazadi. INNO texnoparki, Toshkent.",
+ 'desc': 'Davlat organlari, OTMlar va kompaniyalar uchun hakaton, kraudsorsing tanlovi, inkubatsiya va akseleratsiya. INNO texnoparki, Toshkent.',
+ 'seo_title': 'Innovent — tanlov, hakaton va akseleratsiya dasturlari',
  'h1': ["Muammoingizni ochiq tanlovga chiqaramiz", "va tanlangan yechimni", "pilot sinovigacha olib boramiz."],
  'lede': "Davlat organlari, oliy ta'lim muassasalari va kompaniyalar uchun hakaton, kraudsorsing tanlovi, inkubatsiya va akseleratsiya dasturlarini o'tkazamiz. Masala qo'yishdan tortib yakuniy hisobotgacha bitta jamoa javob beradi.",
  'cta2': "Xizmatlar ro'yxati",
@@ -359,6 +360,7 @@ L = {
  ],
 },
 'privacy': {
+ 'desc': "Innovent saytidagi murojaat shakli orqali yuborilgan shaxsga doir ma'lumotlar qanday yig'ilishi, ishlatilishi va saqlanishi.",
  'h1': ['Maxfiylik siyosati'],
  'body': "<p>Ushbu sahifa innovent.space saytidagi murojaat shakli orqali yuborilgan ma'lumotlar qanday ishlatilishini tushuntiradi.</p><h2 style='font-size:1.3rem;margin:32px 0 10px'>Qanday ma'lumot yig'iladi</h2><p>Ism, lavozim, tashkilot nomi, telefon raqami, elektron pochta va murojaat matni. Bu ma'lumotlarni siz o'zingiz shaklga kiritasiz.</p><h2 style='font-size:1.3rem;margin:32px 0 10px'>Nima uchun</h2><p>Faqat murojaatingizni ko'rib chiqish, siz bilan bog'lanish va taklif tayyorlash uchun. Ma'lumotlar reklama yoki tarqatma maqsadida ishlatilmaydi va uchinchi shaxslarga sotilmaydi.</p><h2 style='font-size:1.3rem;margin:32px 0 10px'>Saqlash</h2><p>Ma'lumotlar murojaat ko'rib chiqilgan va hamkorlik masalasi hal bo'lgunga qadar saqlanadi. Ma'lumotlaringizni o'chirishni so'rash uchun info@innotechnopark.com manziliga yozing.</p><h2 style='font-size:1.3rem;margin:32px 0 10px'>Huquqiy asos</h2><p>Ma'lumotlar O'zbekiston Respublikasining “Shaxsga doir ma'lumotlar to'g'risida”gi Qonuniga muvofiq, sizning roziligingiz asosida qayta ishlanadi.</p><p>Saytda reklama va kuzatuv cookie-fayllari ishlatilmaydi. Sozlamalaringiz (matn hajmi, kontrast) faqat brauzeringizda saqlanadi.</p>",
 },

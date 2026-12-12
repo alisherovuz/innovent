@@ -30,7 +30,8 @@ L = {
  ('akseleratsiya', 'Acceleration and pilot', '3–6 months', 'A solution tested inside your organisation'),
 ],
 'home': {
- 'desc': 'Innovent runs hackathons, crowdsourcing competitions, incubation and acceleration programmes for government bodies, universities and companies. INNO Technopark, Tashkent.',
+ 'desc': 'Hackathons, crowdsourcing competitions, incubation and acceleration for government bodies, universities and companies. INNO Technopark, Tashkent.',
+ 'seo_title': 'Innovent — competitions, hackathons and acceleration',
  'h1': ['We put your problem to an open competition', 'and take the chosen solution', 'through to a pilot.'],
  'lede': 'We run hackathons, crowdsourcing competitions, incubation and acceleration programmes for government bodies, universities and companies. One team is responsible from defining the problem to the final report.',
  'cta2': 'List of services',
@@ -359,6 +360,7 @@ L = {
  ],
 },
 'privacy': {
+ 'desc': 'How personal data sent through the request form on the Innovent website is collected, used and stored.',
  'h1': ['Privacy policy'],
  'body': "<p>This page explains how information sent through the request form on innovent.space is used.</p><h2 style='font-size:1.3rem;margin:32px 0 10px'>What we collect</h2><p>Your name, position, organisation, phone number, email and the text of your request. You enter this information into the form yourself.</p><h2 style='font-size:1.3rem;margin:32px 0 10px'>Why</h2><p>Only to review your request, contact you and prepare a proposal. The information is not used for advertising or mailings and is not sold to third parties.</p><h2 style='font-size:1.3rem;margin:32px 0 10px'>Retention</h2><p>We keep the information until the request has been reviewed and the question of working together is settled. To ask for your information to be deleted, write to info@innotechnopark.com.</p><h2 style='font-size:1.3rem;margin:32px 0 10px'>Legal basis</h2><p>The information is processed with your consent, in accordance with the Law of the Republic of Uzbekistan on Personal Data.</p><p>The site does not use advertising or tracking cookies. Your settings (text size, contrast) are stored only in your browser.</p>",
 },

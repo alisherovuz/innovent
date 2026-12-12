@@ -63,7 +63,7 @@ def head(lang, title, desc, path, extra=''):
     L = C[lang]; U = L['ui']
     alts = ''.join(f'<link rel="alternate" hreflang="{l}" href="{BASE_URL}{PREFIX[l]}{path}">' for l in LANGS)
     alts += f'<link rel="alternate" hreflang="x-default" href="{BASE_URL}{path}">'
-    full = title if title == U['site'] else f'{title} — {U["site"]}'
+    full = L['home']['seo_title'] if title == U['site'] else f'{title} — {U["site"]}'
     return f'''<!DOCTYPE html>
 <html lang="{L['html_lang']}">
 <head>
@@ -295,7 +295,7 @@ def page_case(lang, slug):
 <section class="section tight"><div class="wrap"><a class="next-case" href="{url(lang, 'cases', nxt)}"><div><span>{U['next_case']}</span><strong>{L['cases'][nxt]['title']}</strong></div><span>{L['cases'][nxt]['when']}</span></a></div></section>
 {cta_band(lang, U['case_band'])}
 </main>'''
-    return head(lang, c['title'], c['summary'], path) + header(lang, 'case', path) + body + footer(lang)
+    return head(lang, c['crumb'], c['summary'], path) + header(lang, 'case', path) + body + footer(lang)
 
 def page_park(lang):
     L = C[lang]; U = L['ui']; P = L['park']; path = '/technopark/'
@@ -374,7 +374,7 @@ def page_privacy(lang):
     L = C[lang]; U = L['ui']; P = L['privacy']; path = '/privacy/'
     body = f'''<main id="main"><section class="page-intro"><div class="wrap">{crumbs(lang, [(U['privacy'], None)])}<div class="grid"><h1>{rise(P['h1'])}</h1></div></div></section>
 <section class="section"><div class="wrap cols"><div class="c-1-8 prose">{P['body']}<p class="meta" style="margin-top:28px">{U['updated']}: {UPDATED}</p></div></div></section></main>'''
-    return head(lang, P['h1'][0], P['h1'][0], path) + header(lang, 'privacy', path) + body + footer(lang)
+    return head(lang, P['h1'][0], P['desc'], path) + header(lang, 'privacy', path) + body + footer(lang)
 
 def page_404(lang):
     L = C[lang]; U = L['ui']; N = L['nf']
