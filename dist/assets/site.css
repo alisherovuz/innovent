@@ -39,6 +39,7 @@ html.t-1{--fs:18px}html.t-2{--fs:20px}
 html{font-size:var(--fs);-webkit-text-size-adjust:100%;scroll-padding-top:96px;scroll-behavior:smooth}
 body{font-family:var(--font);color:var(--ink);background:var(--paper);line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
 img{display:block;max-width:100%;height:auto}
+svg{width:1.1em;height:1.1em;flex:none}
 a{color:inherit}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:6px}
@@ -351,7 +352,7 @@ figcaption{font-size:.82rem;color:var(--muted);margin-top:10px}
 .big b{font-size:clamp(2.4rem,1.4rem + 2.2vw,3.6rem);font-weight:700;letter-spacing:-.055em;line-height:1}
 .big strong{display:block;margin-top:12px;font-weight:600;font-size:1.05rem;letter-spacing:-.015em}
 .big span{display:block;color:var(--on-dark-2);font-size:.88rem;margin-top:4px}
-.big.plain{background:var(--navy-2)}
+.big.plain{background:var(--navy-2);min-height:0;padding:26px 26px 24px}
 .big.plain b{color:var(--cyan)}
 @media (max-width:900px){.big-list{grid-template-columns:1fr}}
 
@@ -389,11 +390,12 @@ dialog.lb svg{width:20px;height:20px}
 @media (max-width:700px){dialog.lb .in{padding:70px 12px 90px}dialog.lb .pv,dialog.lb .nx{top:auto;bottom:18px}}
 
 /* ---------- Partners ---------- */
-.names{display:grid;grid-template-columns:repeat(2,1fr);gap:0 var(--gap);border-top:1px solid var(--line)}
-.names div{display:flex;justify-content:space-between;gap:20px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line)}
-.names strong{font-size:clamp(1.05rem,.95rem + .4vw,1.3rem);font-weight:600;letter-spacing:-.02em}
-.names span{font-size:.84rem;color:var(--muted);text-align:right}
-@media (max-width:760px){.names{grid-template-columns:1fr}}
+.names{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.names div{background:#fff;border-radius:var(--r-md);padding:20px 22px;display:grid;gap:6px;align-content:start}
+.names strong{font-size:1.02rem;font-weight:600;letter-spacing:-.015em;line-height:1.3}
+.names span{font-size:.84rem;color:var(--muted)}
+@media (max-width:900px){.names{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.names{grid-template-columns:1fr}}
 
 /* ---------- Final CTA ---------- */
 .cta{position:relative;color:#fff;border-radius:var(--r-xl);overflow:hidden;padding:clamp(40px,6vw,88px);isolation:isolate;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:end;min-height:480px}

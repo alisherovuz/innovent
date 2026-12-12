@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds the Innovent static site into dist/ from content_{uz,ru,en}.py."""
-import os, re, html, importlib, sys, datetime
+import os, re, html, importlib, sys, datetime, hashlib
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, 'dist')
 sys.path.insert(0, ROOT)
@@ -60,6 +60,9 @@ def fig(name, alt, cap=None, frame_cls='', sizes='(max-width: 900px) 100vw, 50vw
 
 def rise(lines):
     return f'<span class="rise"><span>{" ".join(lines)}</span></span>'
+
+def _h(p): return hashlib.md5(open(os.path.join(DIST, 'assets', p), 'rb').read()).hexdigest()[:8]
+CSS_V, JS_V = _h('site.css'), _h('site.js')
 
 # ---------- shared visual data ----------
 SVC_IMG = ['computer-room', 'big-hall', 'event-hall', 'lab-4', 'hall-talk', 'pr-3']
@@ -130,7 +133,7 @@ def head(lang, title, desc, path):
 <link rel="icon" type="image/png" href="/assets/brand/mark_dark.png">
 <link rel="preload" href="/assets/fonts/onest-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/onest-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=3">
+<link rel="stylesheet" href="/assets/site.css?v={CSS_V}">
 <script>(function(){{var d=document.documentElement;d.classList.add('js');try{{var t=localStorage.getItem('inv-text'),c=localStorage.getItem('inv-contrast'),m=localStorage.getItem('inv-motion');if(t==='1')d.classList.add('t-1');if(t==='2')d.classList.add('t-2');if(c==='1')d.classList.add('hc');if(m==='1')d.classList.add('calm')}}catch(e){{}}}})();</script>
 </head>
 <body>
@@ -177,7 +180,7 @@ def footer(lang):
 <div class="f-legal"><div><p>© 2026 Innovent · {U['updated']}: {UPDATED}</p></div>
 <ul><li><a href="{url(lang, 'privacy')}">{U['privacy']}</a></li><li><a href="https://innotechnopark.com/" rel="noopener">innotechnopark.com</a></li><li><a href="https://yito.uz/" rel="noopener">yito.uz</a></li><li><a href="https://lex.uz/" rel="noopener">lex.uz</a></li></ul></div>
 </div></footer>
-<script src="/assets/site.js?v=3" defer></script>
+<script src="/assets/site.js?v={JS_V}" defer></script>
 </body></html>
 '''
 
